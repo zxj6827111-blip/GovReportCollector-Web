@@ -11,6 +11,7 @@ dist/
 Output/
 Output_*/
 Output*/
+web_data*/
 backup_*/
 
 # Local tool/cache directories

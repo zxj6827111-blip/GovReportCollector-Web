@@ -5,3 +5,10 @@ openai
 Pillow
 openpyxl
 pyinstaller
+fastapi
+uvicorn
+jinja2
+python-multipart
+pydantic
+pytest
+httpx

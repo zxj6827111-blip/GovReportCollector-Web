@@ -1,6 +1,9 @@
-﻿import json
+import json
 import os
 import sys
+import threading
+from contextlib import contextmanager
+
 
 def _app_base_dir():
     if getattr(sys, "frozen", False):
@@ -17,6 +20,7 @@ def _bundled_config_file():
         if os.path.exists(bundled):
             return bundled
     return None
+
 
 DEFAULT_CONFIG = {
     "ms_api_key": "",
@@ -47,6 +51,7 @@ DEFAULT_CONFIG = {
     "budget_report_only_unfinished": False,
 }
 
+
 AI_MODELS = {
     "GPT-5.5 xHigh (OpenAI-Compatible)": "gpt-5.5",
     "Gemini 2.5 Flash": "gemini-2.5-flash",
@@ -58,7 +63,15 @@ AI_MODELS = {
 class Config:
     def __init__(self):
         self.data = DEFAULT_CONFIG.copy()
+        self._local = threading.local()
         self.load()
+
+    def _override_stack(self):
+        stack = getattr(self._local, "override_stack", None)
+        if stack is None:
+            stack = []
+            self._local.override_stack = stack
+        return stack
 
     def load(self):
         config_paths = []
@@ -85,12 +98,31 @@ class Config:
             print(f"Error saving config: {e}")
 
     def get(self, key, default=None):
+        stack = self._override_stack()
+        if stack and key in stack[-1]:
+            return stack[-1].get(key, default)
         return self.data.get(key, default)
 
     def set(self, key, value):
+        stack = self._override_stack()
+        if stack:
+            stack[-1][key] = value
+            return
         self.data[key] = value
         self.save()
 
+    @contextmanager
+    def temporary(self, overrides):
+        current = self.data.copy()
+        stack = self._override_stack()
+        if stack:
+            current.update(stack[-1])
+        current.update(overrides or {})
+        stack.append(current)
+        try:
+            yield
+        finally:
+            stack.pop()
 
-# Global instance
+
 cfg = Config()

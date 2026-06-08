@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GovReportCollector Web</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="toolbar">
+      <div>
+        <h1>政府年报采集任务</h1>
+        <p>运行中 {{ active_count }} / {{ max_active_jobs }}</p>
+      </div>
+      <button id="refreshBtn" type="button">刷新</button>
+    </section>
+
+    <section class="panel">
+      <h2>新建任务</h2>
+      <form id="jobForm" class="job-form">
+        <label>目标网址
+          <input name="url" required placeholder="https://...">
+        </label>
+        <label>年份
+          <input name="year" value="2024" required>
+        </label>
+        <label>模式
+          <select name="mode">
+            <option value="batch">批量采集</option>
+            <option value="single">单页下载</option>
+            <option value="budget">预算/决算报告</option>
+          </select>
+        </label>
+        <label>预算类型
+          <select name="budget_report_type">
+            <option value="预算">预算</option>
+            <option value="决算">决算</option>
+          </select>
+        </label>
+        <label>间隔秒数
+          <input name="crawl_interval" type="number" min="0.1" max="60" step="0.1" value="3">
+        </label>
+        <label>OCR 输出
+          <select name="ocr_output_format">
+            <option value="txt">TXT</option>
+            <option value="md">Markdown</option>
+          </select>
+        </label>
+        <label>仅下载关键词
+          <input name="include_keywords">
+        </label>
+        <label>跳过关键词
+          <input name="exclude_keywords">
+        </label>
+        <label>地区配置
+          <input name="site_profile" value="AUTO">
+        </label>
+        <label>AI 模型
+          <input name="ai_model" value="gpt-5.5">
+        </label>
+        <label class="checkbox">
+          <input name="enable_image_report_ocr" type="checkbox" checked>
+          图片年报 OCR
+        </label>
+        <label class="checkbox">
+          <input name="keep_image_report_images" type="checkbox" checked>
+          保留原始图片
+        </label>
+        <label class="checkbox">
+          <input name="generate_image_report_metadata" type="checkbox" checked>
+          生成 metadata
+        </label>
+        <label class="checkbox">
+          <input name="budget_report_only_unfinished" type="checkbox">
+          预算模式仅抓未完成
+        </label>
+        <label class="checkbox">
+          <input name="debug_logs" type="checkbox">
+          调试日志
+        </label>
+        <button type="submit">开始采集</button>
+      </form>
+      <p id="formMessage" class="message"></p>
+    </section>
+
+    <section class="panel">
+      <h2>任务列表</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>任务</th>
+              <th>状态</th>
+              <th>模式</th>
+              <th>年份</th>
+              <th>更新时间</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="jobsBody">
+            {% for job in jobs %}
+            <tr>
+              <td><a href="/jobs/{{ job.job_id }}">{{ job.job_id }}</a></td>
+              <td><span class="status status-{{ job.status }}">{{ job.status }}</span></td>
+              <td>{{ job.mode }}</td>
+              <td>{{ job.year }}</td>
+              <td>{{ job.updated_at }}</td>
+              <td>
+                <a href="/jobs/{{ job.job_id }}">详情</a>
+                {% if job.has_result_zip %}
+                <a href="/api/jobs/{{ job.job_id }}/download">下载</a>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

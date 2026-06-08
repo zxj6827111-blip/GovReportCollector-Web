@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ job_id }}</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body data-job-id="{{ job_id }}">
+  <main class="shell">
+    <section class="toolbar">
+      <div>
+        <a href="/">返回任务列表</a>
+        <h1>{{ job_id }}</h1>
+        <p id="jobStatus">{{ job.meta.status }}</p>
+      </div>
+      <div class="actions">
+        <button id="stopBtn" type="button">停止</button>
+        <button id="skipBtn" type="button">跳过当前</button>
+        <a class="button" href="/api/jobs/{{ job_id }}/download">下载结果</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>任务参数</h2>
+      <dl class="meta-grid">
+        <dt>网址</dt><dd>{{ job.meta.url }}</dd>
+        <dt>年份</dt><dd>{{ job.meta.year }}</dd>
+        <dt>模式</dt><dd>{{ job.meta.mode }}</dd>
+        <dt>创建时间</dt><dd>{{ job.meta.created_at }}</dd>
+        <dt>更新时间</dt><dd id="jobUpdated">{{ job.meta.updated_at }}</dd>
+      </dl>
+    </section>
+
+    <section class="panel">
+      <h2>进度</h2>
+      <div id="progressList" class="progress-list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>日志</h2>
+      <pre id="logBox" class="log-box"></pre>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
