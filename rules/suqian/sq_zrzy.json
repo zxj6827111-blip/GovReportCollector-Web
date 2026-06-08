@@ -1,0 +1,18 @@
+{
+    "name": "宿迁市自然资源和规划局",
+    "province": "未分类",
+    "city": "未分类",
+    "domain": "zrzy.jiangsu.gov.cn",
+    "domain_match": "contains",
+    "entry_url": "http://zrzy.jiangsu.gov.cn/gtapp/nrglIndex.action?catalogID=2c9082b55a6f1c5a015a7e5c388f041f&type=2&messageID=ff8080817e66e047017ea396257d1afd",
+    "page_type": "direct_list",
+    "profile": "宿迁",
+    "pagination": {
+        "type": "createPageHTML",
+        "max_pages": 100
+    },
+    "features": {
+        "stop_after_found": false,
+        "allow_category": false
+    }
+}

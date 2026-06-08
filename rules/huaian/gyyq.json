@@ -1,0 +1,21 @@
+{
+    "name": "淮安工业园区",
+    "province": "江苏省",
+    "city": "淮安市",
+    "domain": "hipac.huaian.gov.cn",
+    "domain_match": "endswith",
+    "entry_url": "http://hipac.huaian.gov.cn/cmsweb/zwgk/gyyq/index.html?type=1",
+    "page_type": "huaian_cms",
+    "profile": "淮安",
+    "features": {
+        "api_endpoint": "/articleCommonController/lists.do",
+        "topic_param": "topic",
+        "root_id": "0000000064a8f16d0164ae1f25dd00ff",
+        "topic_override": "500",
+        "parse_topic_from_url": false
+    },
+    "pagination": {
+        "type": "api",
+        "max_pages": 100
+    }
+}

@@ -1,0 +1,20 @@
+{
+    "name": "清江浦区",
+    "province": "江苏省",
+    "city": "淮安市",
+    "domain": "haqjp.gov.cn",
+    "domain_match": "endswith",
+    "entry_url": "http://www.haqjp.gov.cn/cmsweb/zwgk/qjp/index.html?topic=3381",
+    "page_type": "huaian_cms",
+    "profile": "淮安",
+    "features": {
+        "api_endpoint": "/articleCommonController/lists.do",
+        "topic_param": "topic",
+        "root_id": "ff80808165c6bbdb0165c764c1890004",
+        "parse_topic_from_url": true
+    },
+    "pagination": {
+        "type": "api",
+        "max_pages": 100
+    }
+}

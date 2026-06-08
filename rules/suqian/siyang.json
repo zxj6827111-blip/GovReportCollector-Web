@@ -1,0 +1,18 @@
+{
+    "name": "泗阳县",
+    "province": "江苏省",
+    "city": "宿迁市",
+    "domain": "siyang.gov.cn",
+    "domain_match": "endswith",
+    "entry_url": "https://www.siyang.gov.cn/siyang/xxgknb/gknb.shtml",
+    "page_type": "navigation_index",
+    "profile": "宿迁",
+    "pagination": {
+        "type": "standard",
+        "max_pages": 100
+    },
+    "features": {
+        "stop_after_found": false,
+        "allow_category": true
+    }
+}

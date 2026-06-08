@@ -1,0 +1,20 @@
+{
+    "name": "淮安区",
+    "province": "江苏省",
+    "city": "淮安市",
+    "domain": "zghaq.gov.cn",
+    "domain_match": "endswith",
+    "entry_url": "http://www.zghaq.gov.cn/cmsweb/zwgk/haq/index.html?topic=2692",
+    "page_type": "huaian_cms",
+    "profile": "淮安",
+    "features": {
+        "api_endpoint": "/articleCommonController/lists.do",
+        "topic_param": "topic",
+        "root_id": "0000000065316fb40165326056f601d4",
+        "parse_topic_from_url": true
+    },
+    "pagination": {
+        "type": "api",
+        "max_pages": 100
+    }
+}

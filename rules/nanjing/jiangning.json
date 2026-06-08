@@ -1,0 +1,18 @@
+{
+    "name": "江宁区",
+    "province": "江苏省",
+    "city": "南京市",
+    "domain": "jiangning.gov.cn",
+    "domain_match": "endswith",
+    "entry_url": "http://www.jiangning.gov.cn/jnqrmzf/?id=xxgknb",
+    "page_type": "navigation_index",
+    "profile": "南京",
+    "features": {
+        "stop_after_found": false,
+        "allow_category": true
+    },
+    "pagination": {
+        "type": "standard",
+        "max_pages": 100
+    }
+}

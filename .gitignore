@@ -1,0 +1,33 @@
+# Local secrets and machine-specific configuration
+config.json
+*.local.json
+.env
+.env.*
+!.env.example
+
+# Generated output and packaged artifacts
+build/
+dist/
+Output/
+Output_*/
+Output*/
+backup_*/
+
+# Local tool/cache directories
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.playwright-mcp/
+.codex_tmp/
+.antigravity/
+
+# Captured/debug web artifacts
+debug_*.html
+*_debug.html
+*_index*.js
+
+# OS/editor noise
+.DS_Store
+Thumbs.db

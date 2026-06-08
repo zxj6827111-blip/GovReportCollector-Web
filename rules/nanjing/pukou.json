@@ -1,0 +1,19 @@
+{
+    "name": "浦口区",
+    "province": "江苏省",
+    "city": "南京市",
+    "domain": "njna.nanjing.gov.cn",
+    "domain_match": "endswith",
+    "entry_url": "https://njna.nanjing.gov.cn/njsjbxqglwyh/?id=xxgknb",
+    "page_type": "navigation_index",
+    "profile": "南京",
+    "features": {
+        "stop_after_found": false,
+        "allow_category": true,
+        "multi_category_mode": true
+    },
+    "pagination": {
+        "type": "standard",
+        "max_pages": 100
+    }
+}

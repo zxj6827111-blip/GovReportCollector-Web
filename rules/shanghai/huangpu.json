@@ -1,0 +1,36 @@
+{
+    "name": "黄浦区",
+    "province": "上海市",
+    "city": "上海市",
+    "domain": "shhuangpu.gov.cn",
+    "domain_match": "endswith",
+    "entry_url": "https://www.shhuangpu.gov.cn/zw/009001/009001023/govYearReport.html",
+    "page_type": "shanghai_huangpu_browser_nav",
+    "profile": "AUTO",
+    "features": {
+        "stop_after_found": false,
+        "allow_category": true,
+        "strict_unit_links": false,
+        "collect_root_reports": true,
+        "root_unit_name": "黄浦区",
+        "prefetch_detail_html": true,
+        "emit_cached_tasks_during_scan": true,
+        "save_non_pdf_as_html": true,
+        "process_delay_seconds": 0.2,
+        "dept_max_pages": 1,
+        "section_titles": [
+            "部门街道政府信息公开年度报告"
+        ],
+        "entry_url_path_regex": "^/zw/(?:009002(?:/009002\\d+){3}/listIndex2|009003(?:/009003\\d+){3}/listIndexStreet)\\.html$",
+        "entry_text_regex": "^(区.{1,12}|.{2,12}街道)$",
+        "exclude_entry_names": [
+            "黄浦区",
+            "奉贤区",
+            "崇明区"
+        ]
+    },
+    "pagination": {
+        "type": "standard",
+        "max_pages": 100
+    }
+}

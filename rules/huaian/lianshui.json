@@ -1,0 +1,20 @@
+{
+    "name": "涟水县",
+    "province": "江苏省",
+    "city": "淮安市",
+    "domain": "lianshui.gov.cn",
+    "domain_match": "endswith",
+    "entry_url": "http://www.lianshui.gov.cn/cmsweb/zwgk/ls/index.html?topic=3669",
+    "page_type": "huaian_cms",
+    "profile": "淮安",
+    "features": {
+        "api_endpoint": "/articleCommonController/lists.do",
+        "topic_param": "topic",
+        "root_id": "000000006512793301651723f7fe04a0",
+        "parse_topic_from_url": true
+    },
+    "pagination": {
+        "type": "api",
+        "max_pages": 100
+    }
+}

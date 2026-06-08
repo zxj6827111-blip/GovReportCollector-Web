@@ -1,0 +1,21 @@
+{
+    "name": "淮安经济技术开发区",
+    "province": "江苏省",
+    "city": "淮安市",
+    "domain": "hadz.huaian.gov.cn",
+    "domain_match": "endswith",
+    "entry_url": "https://hadz.huaian.gov.cn/cmsweb/zwgk/kfq/list.html?classId=416&type=1",
+    "page_type": "huaian_cms",
+    "profile": "淮安",
+    "features": {
+        "api_endpoint": "/articleCommonController/lists.do",
+        "topic_param": "classId",
+        "root_id": "0000000064a8f16d0164ad1d2b990004",
+        "parse_topic_from_url": false,
+        "topic_override": "416"
+    },
+    "pagination": {
+        "type": "api",
+        "max_pages": 100
+    }
+}

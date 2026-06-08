@@ -1,0 +1,31 @@
+{
+    "name": "南京市",
+    "province": "江苏省",
+    "city": "南京市",
+    "domain": "www.nanjing.gov.cn",
+    "domain_match": "endswith",
+    "entry_url": "https://www.nanjing.gov.cn/xxgkn/2018zfwzgzndbb/",
+    "page_type": "navigation_index",
+    "profile": "南京",
+    "pagination": {
+        "type": "none",
+        "max_pages": 100
+    },
+    "features": {
+        "stop_after_found": false,
+        "allow_category": true,
+        "exclude_keywords": [
+            "鐜勬",
+            "绉︽樊",
+            "寤洪偤",
+            "榧撴ゼ",
+            "鏍栭湠",
+            "闆ㄨ姳鍙?",
+            "姹熷畞",
+            "娴﹀彛",
+            "鍏悎",
+            "婧ф按",
+            "楂樻烦"
+        ]
+    }
+}

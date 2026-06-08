@@ -1,0 +1,20 @@
+{
+    "name": "洪泽区",
+    "province": "江苏省",
+    "city": "淮安市",
+    "domain": "hongze.gov.cn",
+    "domain_match": "endswith",
+    "entry_url": "http://www.hongze.gov.cn/cmsweb/zwgk/hz/index.html?topic=4532",
+    "page_type": "huaian_cms",
+    "profile": "淮安",
+    "features": {
+        "api_endpoint": "/articleCommonController/lists.do",
+        "topic_param": "topic",
+        "root_id": "2c94939266a4efa70166a5122426004a",
+        "parse_topic_from_url": true
+    },
+    "pagination": {
+        "type": "api",
+        "max_pages": 100
+    }
+}

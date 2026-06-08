@@ -1,0 +1,23 @@
+{
+    "name": "普陀区",
+    "province": "上海市",
+    "city": "上海市",
+    "domain": "shpt.gov.cn",
+    "domain_match": "endswith",
+    "entry_url": "https://www.shpt.gov.cn/zhengwu/xxgknb-zhengwu/index.html",
+    "page_type": "shanghai_putuo_api",
+    "profile": "AUTO",
+    "features": {
+        "api_endpoint": "https://www.shpt.gov.cn/front/api/data/affair",
+        "api_ids": [
+            "1780"
+        ],
+        "api_payload_template": {
+            "pageSize": 15
+        }
+    },
+    "pagination": {
+        "type": "api",
+        "max_pages": 100
+    }
+}

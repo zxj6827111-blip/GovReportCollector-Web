@@ -1,0 +1,20 @@
+{
+    "name": "金湖县",
+    "province": "江苏省",
+    "city": "淮安市",
+    "domain": "jinhu.gov.cn",
+    "domain_match": "endswith",
+    "entry_url": "http://www.jinhu.gov.cn/cmsweb/zwgk/jh/index.html?topic=4945",
+    "page_type": "huaian_cms",
+    "profile": "淮安",
+    "features": {
+        "api_endpoint": "/articleCommonController/lists.do",
+        "topic_param": "topic",
+        "root_id": "0000000064cf2d8b0164d95cf92e00fc",
+        "parse_topic_from_url": true
+    },
+    "pagination": {
+        "type": "api",
+        "max_pages": 100
+    }
+}

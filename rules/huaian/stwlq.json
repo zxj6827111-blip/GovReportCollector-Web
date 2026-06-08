@@ -1,0 +1,22 @@
+{
+    "name": "淮安生态文化旅游区",
+    "province": "江苏省",
+    "city": "淮安市",
+    "domain": "stxc.huaian.gov.cn",
+    "domain_match": "endswith",
+    "entry_url": "https://stxc.huaian.gov.cn/cmsweb/zwgk/sj/indexdept_stwlq.html?r=0000000064a8f16d0164ad1d9d730006&orgId=5e38cfb96809310c01681852d6b707b6&orgName=%E6%B7%AE%E5%AE%89%E7%94%9F%E6%80%81%E6%96%87%E5%8C%96%E6%97%85%E6%B8%B8%E5%8C%BA&topic=216",
+    "page_type": "huaian_cms",
+    "profile": "淮安",
+    "features": {
+        "api_endpoint": "/articleCommonController/lists.do",
+        "topic_param": "topic",
+        "root_id": "0000000064a8f16d0164ad1d9d730006",
+        "topic_override": "217",
+        "deptid_override": "5e38cfb96809310c01681852d6b707b6",
+        "parse_topic_from_url": false
+    },
+    "pagination": {
+        "type": "api",
+        "max_pages": 100
+    }
+}

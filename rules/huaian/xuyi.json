@@ -1,0 +1,20 @@
+{
+    "name": "盱眙县",
+    "province": "江苏省",
+    "city": "淮安市",
+    "domain": "xuyi.gov.cn",
+    "domain_match": "endswith",
+    "entry_url": "http://www.xuyi.gov.cn/cmsweb/zwgk/xy/index.html?topic=3012",
+    "page_type": "huaian_cms",
+    "profile": "淮安",
+    "features": {
+        "api_endpoint": "/articleCommonController/lists.do",
+        "topic_param": "topic",
+        "root_id": "ff808081657f153d01657f48728c0071",
+        "parse_topic_from_url": true
+    },
+    "pagination": {
+        "type": "api",
+        "max_pages": 100
+    }
+}

@@ -1,0 +1,20 @@
+{
+    "name": "湖滨新区",
+    "province": "江苏省",
+    "city": "宿迁市",
+    "domain": "hbxq.suqian.gov.cn",
+    "domain_match": "contains",
+    "entry_url": "https://hbxq.suqian.gov.cn/hbxq/gknb/xxgk_list.shtml",
+    "page_type": "direct_list",
+    "profile": "宿迁",
+    "is_subsite": true,
+    "pagination": {
+        "type": "createPageHTML",
+        "max_pages": 100,
+        "offset": 0
+    },
+    "features": {
+        "stop_after_found": false,
+        "allow_category": false
+    }
+}

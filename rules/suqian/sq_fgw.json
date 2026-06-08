@@ -1,0 +1,18 @@
+{
+    "name": "宿迁市发展改革委",
+    "province": "未分类",
+    "city": "未分类",
+    "domain": "fgw.suqian.gov.cn",
+    "domain_match": "contains",
+    "entry_url": "http://fgw.suqian.gov.cn/sfgw/gknb/xxgk_list.shtml",
+    "page_type": "direct_list",
+    "profile": "宿迁",
+    "pagination": {
+        "type": "createPageHTML",
+        "max_pages": 100
+    },
+    "features": {
+        "stop_after_found": false,
+        "allow_category": false
+    }
+}

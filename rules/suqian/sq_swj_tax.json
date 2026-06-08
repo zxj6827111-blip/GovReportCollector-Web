@@ -1,0 +1,18 @@
+{
+    "name": "宿迁市税务局",
+    "province": "未分类",
+    "city": "未分类",
+    "domain": "jiangsu.chinatax.gov.cn",
+    "domain_match": "contains",
+    "entry_url": "https://jiangsu.chinatax.gov.cn/col/col9361/index.html",
+    "page_type": "standard_list",
+    "profile": "宿迁",
+    "pagination": {
+        "type": "standard",
+        "max_pages": 100
+    },
+    "features": {
+        "stop_after_found": false,
+        "allow_category": false
+    }
+}

@@ -1,0 +1,20 @@
+{
+    "name": "淮阴区",
+    "province": "江苏省",
+    "city": "淮安市",
+    "domain": "zghy.gov.cn",
+    "domain_match": "endswith",
+    "entry_url": "http://www.zghy.gov.cn/cmsweb/zwgk/hyq/index.html?topic=531",
+    "page_type": "huaian_cms",
+    "profile": "淮安",
+    "features": {
+        "api_endpoint": "/articleCommonController/lists.do",
+        "topic_param": "topic",
+        "root_id": "ff80808165d5964501661ed69df30daf",
+        "parse_topic_from_url": true
+    },
+    "pagination": {
+        "type": "api",
+        "max_pages": 100
+    }
+}
