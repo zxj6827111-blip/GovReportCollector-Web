@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GovReportCollector Web</title>
-  <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" href="/static/app.css?v=20260608-budget-region">
 </head>
 <body>
   <main class="shell">
@@ -29,13 +29,19 @@
           <select name="mode">
             <option value="batch">批量采集</option>
             <option value="single">单页下载</option>
-            <option value="budget">预算/决算报告</option>
           </select>
         </label>
-        <label>预算类型
-          <select name="budget_report_type">
-            <option value="预算">预算</option>
-            <option value="决算">决算</option>
+        <label>地区规则
+          <select name="region_rule">
+            <option value="AUTO" data-site-profile="AUTO" data-subregion="全部" data-entry-url="">自动识别</option>
+            {% for region in region_options %}
+            <option
+              value="{{ region.value }}"
+              data-site-profile="{{ region.site_profile }}"
+              data-subregion="{{ region.subregion }}"
+              data-entry-url="{{ region.entry_url }}"
+            >{{ region.label }}</option>
+            {% endfor %}
           </select>
         </label>
         <label>间隔秒数
@@ -53,11 +59,22 @@
         <label>跳过关键词
           <input name="exclude_keywords">
         </label>
-        <label>地区配置
-          <input name="site_profile" value="AUTO">
-        </label>
         <label>AI 模型
           <input name="ai_model" value="gpt-5.5">
+        </label>
+        <label class="checkbox switch-line">
+          <input name="budget_report_enabled" type="checkbox">
+          预算/决算报告
+        </label>
+        <label data-budget-field hidden>预算类型
+          <select name="budget_report_type">
+            <option value="预算">预算</option>
+            <option value="决算">决算</option>
+          </select>
+        </label>
+        <label data-budget-field class="checkbox" hidden>
+          <input name="budget_report_only_unfinished" type="checkbox">
+          预算模式仅抓未完成
         </label>
         <label class="checkbox">
           <input name="enable_image_report_ocr" type="checkbox" checked>
@@ -70,10 +87,6 @@
         <label class="checkbox">
           <input name="generate_image_report_metadata" type="checkbox" checked>
           生成 metadata
-        </label>
-        <label class="checkbox">
-          <input name="budget_report_only_unfinished" type="checkbox">
-          预算模式仅抓未完成
         </label>
         <label class="checkbox">
           <input name="debug_logs" type="checkbox">
@@ -119,6 +132,6 @@
       </div>
     </section>
   </main>
-  <script src="/static/app.js"></script>
+  <script src="/static/app.js?v=20260608-budget-region"></script>
 </body>
 </html>

@@ -6,6 +6,21 @@ function formValue(form, name) {
   return field.value;
 }
 
+function selectedOption(form, name) {
+  const field = form.elements[name];
+  if (!field || !field.options) return null;
+  return field.options[field.selectedIndex] || null;
+}
+
+function modeLabel(mode) {
+  const labels = {
+    batch: "批量采集",
+    single: "单页下载",
+    budget: "预算/决算报告",
+  };
+  return labels[mode] || mode;
+}
+
 async function refreshJobs() {
   const body = document.querySelector("#jobsBody");
   if (!body) return;
@@ -17,7 +32,7 @@ async function refreshJobs() {
     return `<tr>
       <td><a href="/jobs/${job.job_id}">${job.job_id}</a></td>
       <td><span class="status status-${job.status}">${job.status}</span></td>
-      <td>${job.mode}</td>
+      <td>${modeLabel(job.mode)}</td>
       <td>${job.year}</td>
       <td>${job.updated_at}</td>
       <td><a href="/jobs/${job.job_id}">详情</a> ${download}</td>
@@ -30,28 +45,71 @@ if (refreshBtn) {
   refreshBtn.addEventListener("click", () => window.location.reload());
 }
 
+function setupBudgetSwitch(form) {
+  const toggle = form.elements.budget_report_enabled;
+  const mode = form.elements.mode;
+  const budgetFields = document.querySelectorAll("[data-budget-field]");
+  if (!toggle) return;
+
+  const sync = () => {
+    const enabled = toggle.checked;
+    budgetFields.forEach((field) => {
+      field.hidden = !enabled;
+    });
+    if (mode) {
+      mode.disabled = enabled;
+      mode.classList.toggle("muted-control", enabled);
+    }
+  };
+
+  toggle.addEventListener("change", sync);
+  sync();
+}
+
+function setupRegionRules(form) {
+  const regionSelect = form.elements.region_rule;
+  const urlInput = form.elements.url;
+  if (!regionSelect || !urlInput) return;
+
+  regionSelect.addEventListener("change", () => {
+    const option = selectedOption(form, "region_rule");
+    const entryUrl = option ? option.dataset.entryUrl || "" : "";
+    if (entryUrl) {
+      urlInput.value = entryUrl;
+    }
+  });
+}
+
 const form = document.querySelector("#jobForm");
 if (form) {
+  setupBudgetSwitch(form);
+  setupRegionRules(form);
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const message = document.querySelector("#formMessage");
     message.textContent = "正在提交任务...";
+    const budgetEnabled = Boolean(formValue(form, "budget_report_enabled"));
+    const regionOption = selectedOption(form, "region_rule");
+    const siteProfile = regionOption ? regionOption.dataset.siteProfile || "AUTO" : "AUTO";
+    const subregion = regionOption ? regionOption.dataset.subregion || "全部" : "全部";
     const payload = {
       url: formValue(form, "url"),
       year: formValue(form, "year"),
-      mode: formValue(form, "mode"),
+      mode: budgetEnabled ? "budget" : formValue(form, "mode"),
       include_keywords: formValue(form, "include_keywords"),
       exclude_keywords: formValue(form, "exclude_keywords"),
       crawl_interval: formValue(form, "crawl_interval"),
       debug_logs: formValue(form, "debug_logs"),
-      site_profile: formValue(form, "site_profile"),
+      site_profile: siteProfile,
+      suqian_subregion: subregion,
       ai_model: formValue(form, "ai_model"),
       ocr_output_format: formValue(form, "ocr_output_format"),
       enable_image_report_ocr: formValue(form, "enable_image_report_ocr"),
       keep_image_report_images: formValue(form, "keep_image_report_images"),
       generate_image_report_metadata: formValue(form, "generate_image_report_metadata"),
       budget_report_type: formValue(form, "budget_report_type"),
-      budget_report_only_unfinished: formValue(form, "budget_report_only_unfinished"),
+      budget_report_only_unfinished: budgetEnabled ? formValue(form, "budget_report_only_unfinished") : false,
     };
     const res = await fetch("/api/jobs", {
       method: "POST",

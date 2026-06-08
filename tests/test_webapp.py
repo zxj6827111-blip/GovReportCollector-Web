@@ -59,6 +59,38 @@ def test_token_entry_sets_cookie(tmp_path, monkeypatch):
     assert "grc_token" in response.headers.get("set-cookie", "")
 
 
+def test_index_defaults_to_annual_reports_with_budget_switch(tmp_path, monkeypatch):
+    _set_test_manager(tmp_path, monkeypatch)
+    client = TestClient(app)
+    client.get("/t/test-token", follow_redirects=False)
+
+    response = client.get("/")
+
+    assert response.status_code == 200
+    assert 'name="budget_report_enabled"' in response.text
+    assert 'name="region_rule"' in response.text
+    assert 'value="batch"' in response.text
+    assert 'value="single"' in response.text
+    assert 'option value="budget"' not in response.text
+    assert "data-budget-field hidden" in response.text
+
+
+def test_region_options_api_reads_rule_files(tmp_path, monkeypatch):
+    _set_test_manager(tmp_path, monkeypatch)
+    client = TestClient(app)
+    client.get("/t/test-token", follow_redirects=False)
+
+    response = client.get("/api/meta/regions")
+
+    assert response.status_code == 200
+    regions = response.json()["regions"]
+    assert regions
+    assert any(region["site_profile"] == "宿迁" for region in regions)
+    assert any(region["label"].startswith("江苏省 / 宿迁市") for region in regions)
+    assert not any(region["label"].startswith("未分类 / 未分类") for region in regions)
+    assert all("label" in region and "site_profile" in region for region in regions)
+
+
 def test_create_job_runs_headless_and_builds_zip(tmp_path, monkeypatch):
     test_manager = _set_test_manager(tmp_path, monkeypatch)
 

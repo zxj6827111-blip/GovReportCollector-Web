@@ -9,6 +9,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
 }
@@ -100,6 +104,20 @@ button,
 
 .checkbox input {
   min-height: auto;
+}
+
+.switch-line {
+  align-self: end;
+  min-height: 36px;
+}
+
+.muted-control {
+  background: #eef2f7;
+  color: #64748b;
+}
+
+.is-hidden {
+  display: none !important;
 }
 
 .table-wrap {
